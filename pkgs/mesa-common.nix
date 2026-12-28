@@ -45,6 +45,9 @@ in
       gpuDir=src/aurora
     fi
     patch --batch --forward --fuzz=0 -d "$gpuDir" -p3 < ${../patches/mesa-submit-packing-timeout.patch}
+    if [ -f "$gpuDir/vulkan/tests/test-hk-point-twin-device.c" ]; then
+      patch --batch --forward --fuzz=0 -d "$gpuDir" -p3 < ${../patches/mesa-i686-point-twin-vk-null-handle.patch}
+    fi
   '' + lib.optionalString guest ''
     patch --batch --forward --fuzz=0 -d "$gpuDir" -p3 < ${../patches/mesa-guest-driver-info.patch}
   '' + lib.optionalString (!guest) ''
